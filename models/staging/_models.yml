@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_calls
+    columns:
+      - name: call_id
+        data_tests:
+          - unique
+          - not_null
+  - name: stg_gestorias
+    columns:
+      - name: gestoria_id
+        data_tests:
+          - unique
+          - not_null
+      - name: is_churned
+        data_tests:
+          - not_null
+  - name: stg_pricing
+    columns:
+      - name: plan_code
+        data_tests:
+          - not_null
+      - name: valid_from
+        data_tests:
+          - not_null
