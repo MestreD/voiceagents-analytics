@@ -1,0 +1,51 @@
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: gestorias
+        description: "Raw data from the Gestorias dataset"
+        columns:
+          - name: gestoria_id
+            description: "Identificador de la gestoria"
+            data_tests:
+              - unique
+              - not_null
+          - name: plan_code
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: ['basico', 'pro', 'premium']
+        
+      - name: pricing
+        description: "Raw data from the Pricing dataset"  
+        columns:
+          - name: monthly_fee_eur
+            description: "Cuota mensual del plan"
+            data_tests:
+              - not_null
+          - name: plan_code
+            description: "Código del plan"
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: ['basico', 'pro', 'premium']
+          - name: valid_from
+            description: "Fecha de inicio de la validez del precio"
+            data_tests:
+              - not_null
+      - name: calls
+        description: "Raw  data from the Calls dataset"
+        columns:
+          - name: call_id
+            description: "Identificador de la llamada"
+            data_tests:
+              - unique
+              - not_null
+          - name: gestoria_id
+            description: "Identificador de la gestoria asociada a la llamada"
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: source('raw', 'gestorias')
+                    field: gestoria_id
+              - not_null

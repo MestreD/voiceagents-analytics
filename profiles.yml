@@ -1,0 +1,7 @@
+voiceagents:
+  target: 'dev'
+  outputs:
+    dev:
+      type: 'duckdb'
+      path: 'voiceagents.duckdb'
+      threads: 4
