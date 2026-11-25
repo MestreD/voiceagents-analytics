@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: dim_gestorias
+    columns:
+      - name: gestoria_id
+        data_tests:
+          - unique
+          - not_null
+      - name: current_monthly_fee_eur
+        data_tests:
+          - not_null
+  - name: fct_calls
+    columns:
+      - name: call_id
+        data_tests:
+          - unique
+          - not_null
+      - name: billable_minutes
+        data_tests:
+          - not_null
+      - name: gestoria_id
+        data_tests:
+          - relationships:
+             arguments:
+              to: ref('dim_gestorias')
+              field: gestoria_id
+  - name: fct_gestoria_monthly_billing
+    columns:
+      - name: total_billed_eur
+        data_tests:
+          - not_null
+
